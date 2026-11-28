@@ -1,5 +1,5 @@
 import { MoreVerticalIcon, EyeIcon, Share2Icon, Edit2Icon, FolderInputIcon, Trash2Icon } from "lucide-react";
-import { Dropdown, DropdownItem } from "./Dropdown";
+import { Dropdown, DropdownItem } from "./Dropdown.jsx";
 
 export function ItemDropdown({ item, onPreview, onShare, onRename, onMove, onDelete }) {
     return (
