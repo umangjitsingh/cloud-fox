@@ -1,10 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Yanone+Kaffeesatz:wght@200..700&display=swap');
 @import "tailwindcss";
 
 @layer base {
     body {
-        background-color: #000;
-        color: #fcfcfc;
+        background-color: #F2EBFE;
+        color: #44086C;
+        /*#8E44B4 */
+        /*#EFC9FF  */
+    }
+    .logo{
+        font-family: "Yanone Kaffeesatz", sans-serif;
     }
 
     /* Custom scrollbar */
