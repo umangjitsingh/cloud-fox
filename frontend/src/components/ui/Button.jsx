@@ -1,4 +1,4 @@
-import { Spinner } from "./Spinner";
+import { Spinner } from "./Spinner.jsx";
 
 export function Button({
     children,

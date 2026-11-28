@@ -1,5 +1,5 @@
-import { Modal } from "./Modal";
-import { Button } from "./Button";
+import { Modal } from "./Modal.jsx";
+import { Button } from "./Button.jsx";
 import { AlertCircleIcon } from "lucide-react";
 
 export function ConfirmDialog({
