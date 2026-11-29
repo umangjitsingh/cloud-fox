@@ -28,7 +28,7 @@ function Login({mode = "login"}) {
     const isResister = mode === "register";
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const {isLoading, error, isAuthenticated} = useSelector((state) => state.auth);
+    const {isLoading} = useSelector((state) => state.auth);
 
     async function on_Submit(data){
 
@@ -99,9 +99,9 @@ function Login({mode = "login"}) {
                     </svg>
                     CloudFox
                 </h1>
-                <div className=" h-140 mt-40  flex flex-col justify-center gap-">
-                    <p className="text-5xl font-medium ">Secure, Simple & Fast </p>
-                    <p className="text-5xl font-medium  text-[#8E44B4]">Cloud Storage.</p>
+                <div className=" h-140 mt-12  flex flex-col justify-center gap-4 ">
+                    <p className="text-6xl font-medium ">Secure, Simple & Fast </p>
+                    <p className="text-6xl font-medium  text-[#8E44B4]">Cloud Storage.</p>
 
                     <p className="w-100 max-w-110 mt-8 font-medium">Store your files securely in our drive, organize
                         into folders, share with permissions and access anywhere.</p>
