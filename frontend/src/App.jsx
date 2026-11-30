@@ -12,6 +12,7 @@ import {checkAuth} from "./redux/authSlice.js";
 import SharedFile from "./pages/SharedFile.jsx";
 import Dashboard from "./components/layout/Dashboard.jsx";
 import Trash from "./pages/Trash.jsx";
+import SharedWithMe from "./pages/SharedWithMe.jsx";
 
 function AppContent() {
     const dispatch = useDispatch();
@@ -37,7 +38,12 @@ function AppContent() {
                     {
                         element: <Trash/>,
                         path: 'trash'
-                    }
+                    },
+                    {
+                        element: <Drive/>,
+                        path: 'drive/:folderId'
+                    },
+
                 ]
             }
             ,
@@ -48,6 +54,11 @@ function AppContent() {
             {
                 element: <Login mode="register"/>,
                 path: '/register'
+            },
+
+            {
+                element: <SharedWithMe/>,
+                path: '/s/:token'
             },
             {
                 element: <Navigate to="/" replace/>,

@@ -11,8 +11,8 @@ export const SORT_OPTIONS = [
     { label: "Size (Smallest first)", value: "size_asc" },
 ];
 
-// Format bytes into human readable string (e.g. 1.25 MB)
-export function formatBytes(bytes, decimals = 2) {
+// Format bytes into human readable string (e.g. 1 MB)
+export function formatBytes(bytes, decimals = 0) {
     const num = Number(bytes);
     if (!num || num === 0) return "0 Bytes";
     const k = 1024;

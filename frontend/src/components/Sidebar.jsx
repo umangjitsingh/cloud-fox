@@ -4,32 +4,33 @@ import {useLocation} from "react-router-dom";
 import {FolderPlusIcon, HardDriveIcon, HardDriveUploadIcon, PlusIcon, Trash2Icon, UsersIcon} from "lucide-react";
 import {Dropdown, DropdownItem} from "./ui/Dropdown.jsx";
 import {Link} from 'react-router-dom'
+import {ProgressBar} from "./ui/ProgressBar.jsx";
+import {formatBytes} from "../assets/assets.jsx";
 
-function Sidebar({isMobileOpen,setIsMobileOpen}) {
-    const {user}=useSelector((state)=>state.auth);
-    const {currentFolderId,isLoading}=useSelector((state)=>state.file);
-    const location=useLocation();
-    const fileInputRef=useRef(null);
+function Sidebar({isMobileOpen, setIsMobileOpen,onCreateFolderClick}) {
+    const {user} = useSelector((state) => state.auth);
+    const {currentFolderId, isLoading, storage_limit, storage_used} = useSelector((state) => state.file);
+    const location = useLocation();
+    const fileInputRef = useRef(null);
 
-    const storage_limit=Number(user?.storage_limit ?? 1073741824);
-    const storage_used=Number(user?.storage_used ?? 0);
-    const used_percentage=Math.min(100,Math.round(storage_used/storage_limit)*100);
-    const navItems=[
-        {label:"My Drive",path:"/",icon:HardDriveIcon},
-        {label:"Shared Files",path:"/shared",icon:UsersIcon},
-        {label:"Trash",path:"/trash",icon:Trash2Icon}
+    const used_percentage = Math.min(100, Math.round((storage_used / storage_limit) * 100));
+    const navItems = [
+        {label: "My Drive", path: "/", icon: HardDriveIcon},
+        {label: "Shared Files", path: "/shared", icon: UsersIcon},
+        {label: "Trash", path: "/trash", icon: Trash2Icon}
     ]
 
-    console.log(user, "-->",currentFolderId)
+    console.log(user, "-->", storage_used)
     return (
         <>
             {isMobileOpen && (
-                <div className="fixed inset-0 z-40  backdrop-blur-xs md:hidden" onClick={()=>setIsMobileOpen(false)}/>
+                <div className="fixed inset-0 z-40  backdrop-blur-xs md:hidden" onClick={() => setIsMobileOpen(false)}/>
             )}
 
-            <aside className={`fixed top-0 left-0 bottom-0 z-40 w-64 border-r bg-white border-zinc-200 flex flex-col transition-transform duration-400 md:translate-x-0 ${
-                isMobileOpen ? "translate-x-0":"-translate-x-full p-4"
-            }`}>
+            <aside
+                className={`fixed top-0 left-0 bottom-0 z-40 w-78 border-r bg-white border-zinc-200 flex flex-col transition-transform duration-400 md:translate-x-0 ${
+                    isMobileOpen ? "translate-x-0" : "-translate-x-full p-4"
+                }`}>
                 <h1 className="font-bold text-3xl logo flex">
                     <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24">
                         <g fill="none" stroke="#000" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2}>
@@ -57,14 +58,17 @@ function Sidebar({isMobileOpen,setIsMobileOpen}) {
                 <div className="pt-6 ">
                     <input className=" hidden" type="file" ref={fileInputRef} multiple/>
                     <Dropdown trigger={
-                                  <button type="button" disabled={isLoading} className="w-full flex items-center justify-center gap-2 px-4 py-3 text-white font-semibold  rounded-lg transition-all disabled:opacipy-50 cursor-pointer bg-purple-700 hover:bg-purple-800">
+                                   <button type="button" disabled={isLoading}
+                                           className="w-full flex items-center justify-center gap-2 px-4 py-3 text-white font-semibold  rounded-lg transition-all disabled:opacipy-50 cursor-pointer bg-purple-700 hover:bg-purple-800">
                                       <PlusIcon className="size-4.5"/>
-                                      <span >New Item</span>
+                                      <span>New Item</span>
                                   </button>
                               }
-                    align='left' className='w-30'>
-                    <DropdownItem icon={HardDriveUploadIcon} onClick={()=>fileInputRef.current?.click()}>Upload Files</DropdownItem>
-                        <DropdownItem icon={FolderPlusIcon} onClick={()=>onCreateFolderClick(onCreateFolderClick)}>New Folder</DropdownItem>
+                              align='left' className='w-30'>
+                        <DropdownItem icon={HardDriveUploadIcon} onClick={() => fileInputRef.current?.click()}>Upload
+                            Files</DropdownItem>
+                        <DropdownItem icon={FolderPlusIcon} onClick={() => onCreateFolderClick(false)}>New
+                            Folder</DropdownItem>
                     </Dropdown>
                 </div>
 
@@ -80,20 +84,25 @@ function Sidebar({isMobileOpen,setIsMobileOpen}) {
                             <Link
                                 key={item.path}
                                 to={item.path}
-                                onClick={()=>setIsMobileOpen(false)}
+                                onClick={() => setIsMobileOpen(false)}
                                 className={`flex items-center gap-3  py-2.5 px-2.5 text-sm font-medium border border-gray-200 rounded-sm ${
                                     isActive ? " bg-linear-to-r from-purple-100 to-purple-200 border-r-4 border-purple-600" : "text-gray-600 hover:bg-gray-100"
                                 }`}
                             >
-                                <Icon size={20} />
+                                <Icon size={20}/>
                                 <span>{item.label}</span>
                             </Link>
                         );
                     })}
                 </nav>
-<div>
-    <p>storage</p>
-</div>
+                <div className="p-4 border-t border-slate-200 bg-slate-50">
+                    <div className="flex items-center justify-between text-sx mb-2">
+                        <span className="text-slate-600 font-medium">Storage</span>
+                        <span className="text-slate-800 font-semibold">{used_percentage}%</span>
+                    </div>
+                    <ProgressBar progress={used_percentage} color={used_percentage >90 ? "bg-red-600" : used_percentage > 70 ? "bg-amber-500" :"bg-green-600"}/>
+                    <p>{`${formatBytes(storage_used)} of ${formatBytes(storage_limit)} used.`}</p>
+                </div>
             </aside>
         </>
     );

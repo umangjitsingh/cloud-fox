@@ -25,7 +25,7 @@ export const uploadFile = createAsyncThunk(
       const response = await api.post('/api/files/upload', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
         onUploadProgress: (progressEvent) => {
-          const progress = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+          const progress =Math.min(100,Math.round((progressEvent.loaded * 100) / progressEvent.total)) ;
           return progress;
         }
       });
@@ -83,7 +83,9 @@ const fileSlice = createSlice({
         files:[],
         isDriveLoading:false,
         searchQuery:"",
-        sortBy:"name_asc"
+        sortBy:"name_asc",
+        storage_limit: 1073741824,
+        storage_used: 800000000
     },
     reducers: {
         setCurrentFolder: (state, action) => {
@@ -100,6 +102,12 @@ const fileSlice = createSlice({
         },
         updateUploadProgress: (state, action) => {
             state.uploadProgress = action.payload;
+        },
+        setStorageLimit: (state, action) => {
+            state.storage_limit = action.payload;
+        },
+        setStorageUsed: (state, action) => {
+            state.storage_used = action.payload;
         },
     },
     extraReducers: (builder) => {
@@ -165,5 +173,5 @@ const fileSlice = createSlice({
     }
 });
 
-export const { setCurrentFolder, setBreadcrumbs, setSearchQuery, setSortBy, updateUploadProgress } = fileSlice.actions;
+export const { setCurrentFolder, setBreadcrumbs, setSearchQuery, setSortBy, updateUploadProgress, setStorageLimit, setStorageUsed } = fileSlice.actions;
 export default fileSlice.reducer;
