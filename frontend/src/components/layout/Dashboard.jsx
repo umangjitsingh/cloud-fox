@@ -10,7 +10,7 @@ function Dashboard() {
 
 
     return (
-        <div className="w-full h-screen bg-[#EFC9FF]">
+        <div className="w-full h-screen bg-zinc-950">
             <Header onMobileMenuToggle={()=>setIsMobileOpen(!isMobileOpen)}/>
             <Sidebar isMobileOpen={isMobileOpen} setIsMobileOpen={setIsMobileOpen} onCreateFolderClick={()=>setIsCreateFolderOpen(true)}/>
             <div className="md:ml-64">

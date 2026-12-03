@@ -15,12 +15,12 @@ export function ConfirmDialog({
     return (
         <Modal isOpen={isOpen} onClose={onClose} title={title}>
             <div className="flex items-center gap-4 mb-6">
-                <AlertCircleIcon className="size-8 text-red-600 bg-red-50 p-1.5 rounded-full shrink-0" />
+                <AlertCircleIcon className="size-8 text-red-400 bg-red-500/10 p-1.5 rounded-full shrink-0" />
                 <div>
-                    <p className="text-sm text-slate-600 leading-relaxed">{message}</p>
+                    <p className="text-sm text-zinc-400 leading-relaxed">{message}</p>
                 </div>
             </div>
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
                 <Button variant="ghost" onClick={onClose} disabled={isLoading}>
                     Cancel
                 </Button>

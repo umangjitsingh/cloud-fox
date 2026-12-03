@@ -24,42 +24,31 @@ function Sidebar({isMobileOpen, setIsMobileOpen,onCreateFolderClick}) {
     return (
         <>
             {isMobileOpen && (
-                <div className="fixed inset-0 z-40  backdrop-blur-xs md:hidden" onClick={() => setIsMobileOpen(false)}/>
+                <div className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs md:hidden" onClick={() => setIsMobileOpen(false)}/>
             )}
 
             <aside
-                className={`fixed top-0 left-0 bottom-0 z-40 w-78 border-r bg-white border-zinc-200 flex flex-col transition-transform duration-400 md:translate-x-0 ${
+                className={`fixed top-0 left-0 bottom-0 z-40 w-78 border-r border-white/10 bg-zinc-900 flex flex-col transition-transform duration-400 md:translate-x-0 ${
                     isMobileOpen ? "translate-x-0" : "-translate-x-full p-4"
                 }`}>
-                <h1 className="font-bold text-3xl logo flex">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24">
-                        <g fill="none" stroke="#000" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2}>
-                            <path fill="#ff6fa5" fillOpacity={0.55} fillRule="evenodd"
-                                  d="m14.58 18.54l-1.48 1.01l-1.1.95l-1.1-.95l-1.48-1.01l-5.92-3.29l.54-.9l.42-.9l.3-.9l.15-.72l.09-.9l.01-6.38l.16-.47l.3-.27l.26-.06l.3.03l.47.22l3.15 2.69l.47.23l.53.08h2.7l.53-.08l.32-.13l.29-.21L17.5 4l.16-.1l.31-.12l.44-.01l.34.2l.15.24l.1.54v6l.06.9l.18.9l.3.9l.42.9l.54.9z"
-                                  stroke="none"></path>
-                            <path fill="#ff6f9c" fillOpacity={0.55}
-                                  d="M7.4 14.55a1.15.7 0 1 0 2.3 0a1.15.7 0 1 0-2.3 0m6.9 0a1.15.7 0 1 0 2.3 0a1.15.7 0 1 0-2.3 0"
-                                  stroke="none"></path>
-                            <path stroke="#fff" strokeOpacity={0.9} strokeWidth={0.85}
-                                  d="m15.47 7.99l-.63.39l-.59.21l-.75.11l-.81.02m-1.05 0z" className="wm-shine"></path>
-                            <path
-                                d="M12 20.5c-1-1-2.5-2-4-2.75l-4.5-2.5Q5 13 5 10.75v-6c0-1 .75-1.25 1.5-.75l3.01 2.58Q10 7 10.65 7h2.7q.65 0 1.14-.42L17.5 4c.75-.5 1.5-.25 1.5.75v6q0 2.25 1.5 4.5l-4.5 2.5c-1.5.75-3 1.75-4 2.75"
-                                className="wm-k"></path>
-                            <path d="M9.5 12.25v.5m5-.5v.5m-3.25 5h1.5l-.75.75zM6.5 7v2.5m11-2.5v2.5"
-                                  className="wm-a"></path>
-                            <path fill="#ff5c9a"
-                                  d="M13.8 4.47c-.65-.51-1.55-1.16-1.55-1.93c0-.7.5-1.09.99-1.09c.34 0 .56.22.56.5c0-.28.22-.5.56-.5c.49 0 .99.39.99 1.09c0 .77-.9 1.42-1.55 1.93"
-                                  className="wm-deco" stroke="none"></path>
+                <h1 className="font-bold text-3xl logo flex text-red-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 80 80">
+                        <g fill="none">
+                            <path fill="#2f80ed" d="m40 68l-.65 1.891a2 2 0 0 0 1.3 0zm-4.22-1.452l-.651 1.891zM42 26.928a2 2 0 0 0-4 0zm2.22 39.62l-.65-1.891zm21.527-15.574a2 2 0 0 0-3.494-1.948zm-48-1.948a2 2 0 0 0-3.494 1.948zM40.65 66.109l-4.221-1.452l-1.301 3.782l4.22 1.452zM38 26.929V68h4V26.928zm2.65 42.962l4.221-1.452l-1.301-3.782l-4.22 1.452zm4.221-1.452a38.1 38.1 0 0 0 20.876-17.465l-3.494-1.948a34.1 34.1 0 0 1-18.683 15.63zm-8.441-3.782a34.1 34.1 0 0 1-18.683-15.631l-3.494 1.948A38.1 38.1 0 0 0 35.13 68.44z"></path>
+                            <path fill="#9b51e0" stroke="#9b51e0" strokeLinecap="round" strokeLinejoin="round" strokeWidth={4} d="m16 42l5 8H11l4.883-7.813zm48 0l5 8H59l4.883-7.813z"></path>
+                            <path fill="#56ccf2" stroke="#2f80ed" strokeLinecap="round" strokeLinejoin="round" strokeWidth={4} d="M36.536 14a6.928 6.928 0 1 1 6.928 12a6.928 6.928 0 0 1-6.928-12"></path>
+                            <path stroke="#9b51e0" strokeLinecap="round" strokeLinejoin="round" strokeWidth={4} d="M32 36h16"></path>
                         </g>
                     </svg>
-                    CloudFox
+
+                    CloudHook
                 </h1>
 
                 <div className="pt-6 ">
                     <input className=" hidden" type="file" ref={fileInputRef} multiple/>
                     <Dropdown trigger={
                                    <button type="button" disabled={isLoading}
-                                           className="w-full flex items-center justify-center gap-2 px-4 py-3 text-white font-semibold  rounded-lg transition-all disabled:opacipy-50 cursor-pointer bg-purple-700 hover:bg-purple-800">
+                                           className="w-full flex items-center justify-center gap-2 px-4 py-3 text-white font-semibold rounded-lg transition-all disabled:opacity-50 cursor-pointer bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500">
                                       <PlusIcon className="size-4.5"/>
                                       <span>New Item</span>
                                   </button>
@@ -85,8 +74,8 @@ function Sidebar({isMobileOpen, setIsMobileOpen,onCreateFolderClick}) {
                                 key={item.path}
                                 to={item.path}
                                 onClick={() => setIsMobileOpen(false)}
-                                className={`flex items-center gap-3  py-2.5 px-2.5 text-sm font-medium border border-gray-200 rounded-sm ${
-                                    isActive ? " bg-linear-to-r from-purple-100 to-purple-200 border-r-4 border-purple-600" : "text-gray-600 hover:bg-gray-100"
+                                className={`flex items-center gap-3 py-2.5 px-2.5 text-sm font-medium rounded-lg border ${
+                                    isActive ? "bg-violet-500/15 border-violet-500/40 text-violet-200" : "border-transparent text-zinc-400 hover:bg-white/5 hover:text-zinc-100"
                                 }`}
                             >
                                 <Icon size={20}/>
@@ -95,13 +84,13 @@ function Sidebar({isMobileOpen, setIsMobileOpen,onCreateFolderClick}) {
                         );
                     })}
                 </nav>
-                <div className="p-4 border-t border-slate-200 bg-slate-50">
-                    <div className="flex items-center justify-between text-sx mb-2">
-                        <span className="text-slate-600 font-medium">Storage</span>
-                        <span className="text-slate-800 font-semibold">{used_percentage}%</span>
+                <div className="p-4 border-t border-white/10 bg-zinc-900/60">
+                    <div className="flex items-center justify-between text-xs mb-2">
+                        <span className="text-zinc-400 font-medium">Storage</span>
+                        <span className="text-zinc-200 font-semibold">{used_percentage}%</span>
                     </div>
-                    <ProgressBar progress={used_percentage} color={used_percentage >90 ? "bg-red-600" : used_percentage > 70 ? "bg-amber-500" :"bg-green-600"}/>
-                    <p>{`${formatBytes(storage_used)} of ${formatBytes(storage_limit)} used.`}</p>
+                    <ProgressBar progress={used_percentage} color={used_percentage >90 ? "bg-red-500" : used_percentage > 70 ? "bg-amber-500" :"bg-emerald-500"}/>
+                    <p className="mt-2 text-xs text-zinc-500">{`${formatBytes(storage_used)} of ${formatBytes(storage_limit)} used.`}</p>
                 </div>
             </aside>
         </>

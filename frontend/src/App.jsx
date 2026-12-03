@@ -69,7 +69,19 @@ function AppContent() {
 
     return (
         <>
-            <Toaster/>
+            <Toaster
+                position="top-right"
+                toastOptions={{
+                    style: {
+                        background: '#18181b',
+                        color: '#f4f4f5',
+                        border: '1px solid rgba(255,255,255,0.1)',
+                        borderRadius: '12px',
+                    },
+                    success: { iconTheme: { primary: '#a78bfa', secondary: '#09090b' } },
+                    error: { iconTheme: { primary: '#f87171', secondary: '#09090b' } },
+                }}
+            />
             <RouterProvider router={router}/>
         </>
     )

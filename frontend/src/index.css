@@ -4,10 +4,8 @@
 
 @layer base {
     body {
-        background-color: #FFFFFF;
-        color: #44086C;
-        /*#8E44B4 */
-        /*#EFC9FF  */
+        background-color: #09090b;
+        color: #f4f4f5;
     }
     .logo{
         font-family: "Gloock", sans-serif;
@@ -22,17 +20,25 @@
         background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-        background: rgba(148, 163, 184, 0.4);
+        background: rgba(161, 161, 170, 0.35);
         border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-        background: rgba(100, 116, 139, 0.6);
+        background: rgba(161, 161, 170, 0.55);
+    }
+    ::-webkit-scrollbar-corner {
+        background: transparent;
     }
 
     /* Global No Shadows Rule */
     *, ::before, ::after {
         box-shadow: none !important;
         font-family: 'Urbanist', sans-serif;
+    }
+
+    ::selection {
+        background: rgba(168, 85, 247, 0.35);
+        color: #fafafa;
     }
 }
 

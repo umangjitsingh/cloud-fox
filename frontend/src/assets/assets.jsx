@@ -35,10 +35,10 @@ const ICON_RULES = [
 
 // Returns matching Lucide Icon component based on MIME type
 export function getFileIcon(mime_type, className = "size-6") {
-    if (!mime_type) return <FileIcon className={`${className} text-orange-500`} />;
+    if (!mime_type) return <FileIcon className={`${className} text-zinc-400`} />;
     const match = ICON_RULES.find((r) => r.test(mime_type));
     const Icon = match ? match.Icon : FileIcon;
-    const color = match ? match.color : "text-orange-500";
+    const color = match ? match.color : "text-zinc-400";
     return <Icon className={`${className} ${color}`} />;
 }
 

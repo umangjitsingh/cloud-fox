@@ -12,26 +12,26 @@ function Header({onMobileMenuToggle}) {
     const {searchQuery, sortBy} = useSelector((state) => state.file);
     return (
         <header
-            className=" h-18 sticky top-0 z-30 backdrop-blur-md border-b border-slate-200 px-4 md:px-6 flex items-center justify-between gap- bg-white/90 ">
+            className="gap- sticky top-0 z-30 flex h-18 items-center justify-between border-b border-white/10 bg-zinc-950/80 px-4 backdrop-blur-md md:px-6">
             {/*    left*/}
-            <div className="flex items-center gap-3 flex-1 max-w-xl">
+            <div className="flex max-w-xl flex-1 items-center gap-3">
                 <button type="button" onClick={onMobileMenuToggle}
-                        className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 md:hidden">
+                        className="rounded-xl p-2 text-zinc-400 hover:bg-white/10 hover:text-zinc-100 md:hidden">
                     <MenuIcon size={20}/>
                 </button>
             </div>
 
-            <div className="relative flex-1 ">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+            <div className="relative flex-1">
+                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-zinc-500">
                     <SearchIcon size={18}/>
                 </div>
                 <input type="text" value={searchQuery} onChange={(e) => dispatch(setSearchQuery(e.target.value))}
                        placeholder="Search files and folders..."
-                        className="w-4/6 bg-slate-100 border border-slate-200 focus:bg-white focus:border-pink-600 focus:ring-1 focus:ring-pink-600 rounded-xl text-sm text-slate-900 placeholder-slate-400 pl-10 pr-4 py-2 outline-none transition"
+                       className="w-4/6 rounded-xl border border-white/10 bg-white/5 py-2 pr-4 pl-10 text-sm text-zinc-100 placeholder-zinc-500 transition outline-none focus:border-violet-500 focus:bg-white/10 focus:ring-1 focus:ring-violet-500"
                 />
                 {searchQuery && (
-                    <button onClick={()=>dispatch(setSearchQuery(""))} className="absolute right-10 top-2">
-                        <XIcon size={20} className="text-red-800 font-bold"/>
+                    <button onClick={() => dispatch(setSearchQuery(""))} className="absolute top-2 right-10">
+                        <XIcon size={20} className="font-bold text-zinc-400 hover:text-zinc-200"/>
                     </button>
                 )}
             </div>
@@ -39,13 +39,14 @@ function Header({onMobileMenuToggle}) {
             {/*    right*/}
             <div className="flex items-center gap-2">
                 <Dropdown trigger={
-                              <button type="button" className="flex items-center gap-2 px-4 py-2 bg-slate-100 border border-slate-200 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition">
-                                  <ArrowDown01Icon className="h-4 w-4 text-slate-500"/>
+                               <button type="button"
+                                       className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-zinc-300 transition hover:bg-white/10 hover:text-zinc-100">
+                                  <ArrowDown01Icon className="h-4 w-4 text-zinc-500"/>
                                   <span className="hidden sm:inline">Sort</span>
-                              </button> }>
-                    {SORT_OPTIONS.map((opt)=>(
-                        <DropdownItem key={opt.value} onClick={()=>dispatch(setSortBy(opt.value))}>
-                            <span className={sortBy === opt.value ? "text-amber-800 font-semibold" :"" }>
+                              </button>}>
+                    {SORT_OPTIONS.map((opt) => (
+                        <DropdownItem key={opt.value} onClick={() => dispatch(setSortBy(opt.value))}>
+                            <span className={sortBy === opt.value ? "font-semibold text-violet-400" : ""}>
                                 {opt.label}
                             </span>
                         </DropdownItem>
@@ -53,15 +54,17 @@ function Header({onMobileMenuToggle}) {
                 </Dropdown>
 
                 <Dropdown trigger={
-                               <button type="button" className=" size-10 rounded-full bg-orange-700 text-white font-semibold flex items-center justify-center px-4 py-2  border border-slate-200 hover:bg-orange-900 text-xs transition cursor-pointer" >
-                                   {user?.name  ? user?.name.charAt(0).toUpperCase() : <User2Icon/>}
-                               </button>
+                               <button type="button"
+                                       className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-violet-500/40 bg-gradient-to-br from-violet-600 to-fuchsia-600 px-4 py-2 text-xs font-semibold text-white transition hover:from-violet-500 hover:to-fuchsia-500">
+                                  {user?.name ? user?.name.charAt(0).toUpperCase() : <User2Icon/>}
+                              </button>
                           }>
-<div className="px-4 py-2 border-b border-slate-200">
-    <p className="text-sm font-semibold text-slate-900">{user?.name}</p>
-    <p className="text-xs truncate text-slate-500">{user?.email}</p>
-    <DropdownItem icon={LogOutIcon} danger onClick={()=>dispatch(logoutUser())}>Logout</DropdownItem>
-</div>
+                    <div className="border-b border-white/10 px-4 py-2">
+                        <p className="text-sm font-semibold text-zinc-100">{user?.name}</p>
+                        <p className="truncate text-xs text-zinc-500">{user?.email}</p>
+                        <DropdownItem icon={LogOutIcon} danger
+                                      onClick={() => dispatch(logoutUser())}>Logout</DropdownItem>
+                    </div>
                 </Dropdown>
 
             </div>

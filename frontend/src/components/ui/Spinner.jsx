@@ -1,6 +1,6 @@
 import { Loader2Icon } from "lucide-react";
 
-export function Spinner({ size = "md", className = "text-orange-500" }) {
+export function Spinner({ size = "md", className = "text-violet-400" }) {
     const sizes = {
         sm: "size-4",
         md: "size-6",

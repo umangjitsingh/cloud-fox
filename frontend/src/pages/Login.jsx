@@ -73,56 +73,44 @@ function Login({mode = "login"}) {
     }
 
     return (
-        <div className="w-full  h-screen grid sm:grid-cols-2 ">
+        <div className="w-full h-screen grid sm:grid-cols-2 bg-zinc-950">
             {/*left side*/}
             <div className="col-span-1  sm:p-10">
-                <h1 className="font-bold text-5xl logo flex">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-                        <g fill="none" stroke="#000" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2}>
-                            <path fill="#ff6fa5" fillOpacity={0.55} fillRule="evenodd"
-                                  d="m14.58 18.54l-1.48 1.01l-1.1.95l-1.1-.95l-1.48-1.01l-5.92-3.29l.54-.9l.42-.9l.3-.9l.15-.72l.09-.9l.01-6.38l.16-.47l.3-.27l.26-.06l.3.03l.47.22l3.15 2.69l.47.23l.53.08h2.7l.53-.08l.32-.13l.29-.21L17.5 4l.16-.1l.31-.12l.44-.01l.34.2l.15.24l.1.54v6l.06.9l.18.9l.3.9l.42.9l.54.9z"
-                                  stroke="none"></path>
-                            <path fill="#ff6f9c" fillOpacity={0.55}
-                                  d="M7.4 14.55a1.15.7 0 1 0 2.3 0a1.15.7 0 1 0-2.3 0m6.9 0a1.15.7 0 1 0 2.3 0a1.15.7 0 1 0-2.3 0"
-                                  stroke="none"></path>
-                            <path stroke="#fff" strokeOpacity={0.9} strokeWidth={0.85}
-                                  d="m15.47 7.99l-.63.39l-.59.21l-.75.11l-.81.02m-1.05 0z" className="wm-shine"></path>
-                            <path
-                                d="M12 20.5c-1-1-2.5-2-4-2.75l-4.5-2.5Q5 13 5 10.75v-6c0-1 .75-1.25 1.5-.75l3.01 2.58Q10 7 10.65 7h2.7q.65 0 1.14-.42L17.5 4c.75-.5 1.5-.25 1.5.75v6q0 2.25 1.5 4.5l-4.5 2.5c-1.5.75-3 1.75-4 2.75"
-                                className="wm-k"></path>
-                            <path d="M9.5 12.25v.5m5-.5v.5m-3.25 5h1.5l-.75.75zM6.5 7v2.5m11-2.5v2.5"
-                                  className="wm-a"></path>
-                            <path fill="#ff5c9a"
-                                  d="M13.8 4.47c-.65-.51-1.55-1.16-1.55-1.93c0-.7.5-1.09.99-1.09c.34 0 .56.22.56.5c0-.28.22-.5.56-.5c.49 0 .99.39.99 1.09c0 .77-.9 1.42-1.55 1.93"
-                                  className="wm-deco" stroke="none"></path>
+                <h1 className="font-bold text-5xl logo flex text-red-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 80 80">
+                        <g fill="none">
+                            <path fill="#2f80ed" d="m40 68l-.65 1.891a2 2 0 0 0 1.3 0zm-4.22-1.452l-.651 1.891zM42 26.928a2 2 0 0 0-4 0zm2.22 39.62l-.65-1.891zm21.527-15.574a2 2 0 0 0-3.494-1.948zm-48-1.948a2 2 0 0 0-3.494 1.948zM40.65 66.109l-4.221-1.452l-1.301 3.782l4.22 1.452zM38 26.929V68h4V26.928zm2.65 42.962l4.221-1.452l-1.301-3.782l-4.22 1.452zm4.221-1.452a38.1 38.1 0 0 0 20.876-17.465l-3.494-1.948a34.1 34.1 0 0 1-18.683 15.63zm-8.441-3.782a34.1 34.1 0 0 1-18.683-15.631l-3.494 1.948A38.1 38.1 0 0 0 35.13 68.44z"></path>
+                            <path fill="#9b51e0" stroke="#9b51e0" strokeLinecap="round" strokeLinejoin="round" strokeWidth={4} d="m16 42l5 8H11l4.883-7.813zm48 0l5 8H59l4.883-7.813z"></path>
+                            <path fill="#56ccf2" stroke="#2f80ed" strokeLinecap="round" strokeLinejoin="round" strokeWidth={4} d="M36.536 14a6.928 6.928 0 1 1 6.928 12a6.928 6.928 0 0 1-6.928-12"></path>
+                            <path stroke="#9b51e0" strokeLinecap="round" strokeLinejoin="round" strokeWidth={4} d="M32 36h16"></path>
                         </g>
                     </svg>
-                    CloudFox
+                    CloudHook
                 </h1>
                 <div className=" h-140 mt-12  flex flex-col justify-center gap-4 ">
-                    <p className="text-6xl font-medium ">Secure, Simple & Fast </p>
-                    <p className="text-6xl font-medium  text-[#8E44B4]">Cloud Storage.</p>
+                    <p className="text-6xl font-medium text-zinc-100">Secure, Simple & Fast </p>
+                    <p className="text-6xl font-medium bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">Cloud Storage.</p>
 
-                    <p className="w-100 max-w-110 mt-8 font-medium">Store your files securely in our drive, organize
+                    <p className="w-100 max-w-110 mt-8 font-medium text-zinc-400">Store your files securely in our drive, organize
                         into folders, share with permissions and access anywhere.</p>
                 </div>
-                <small>&copy; 2026 CloudFox. All rights reserved.</small>
+                <small className="text-zinc-600">&copy; 2026 CloudFox. All rights reserved.</small>
             </div>
 
             {/*right side*/}
-            <div className="col-span-1 flex items-center justify-center bg-linear-to-br from-purple-50 to-fuchsia-50 p-8">
-                <form className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 space-y-6" onSubmit={handleSubmit(on_Submit)}>
-                    <h2 className="text-3xl font-bold text-center text-gray-800">
+            <div className="col-span-1 flex items-center justify-center bg-gradient-to-br from-violet-950/60 via-zinc-950 to-fuchsia-950/60 p-8">
+                <form className="w-full max-w-md bg-zinc-900/80 border border-white/10 rounded-2xl p-8 space-y-6" onSubmit={handleSubmit(on_Submit)}>
+                    <h2 className="text-3xl font-bold text-center text-zinc-100">
                         {isResister ? "Create Account" : "Welcome Back"}
                     </h2>
 
                     {isResister && (
                         <div className="space-y-2">
-                            <label className="block text-sm font-medium text-gray-700">Name</label>
+                            <label className="block text-sm font-medium text-zinc-400">Name</label>
                             <input
                                 type="text"
                                 {...register("name")}
-                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition"
+                                className="w-full px-4 py-3 bg-zinc-950 border border-white/10 rounded-lg text-zinc-100 placeholder-zinc-600 focus:ring-2 focus:ring-violet-500 focus:border-transparent outline-none transition"
                                 placeholder="Enter your name"
                             />
                             {errors.name && <p className="text-red-500 text-sm">{errors.name.message}</p>}
@@ -130,22 +118,22 @@ function Login({mode = "login"}) {
                     )}
 
                     <div className="space-y-2">
-                        <label className="block text-sm font-medium text-gray-700">Email</label>
+                        <label className="block text-sm font-medium text-zinc-400">Email</label>
                         <input
                             type="email"
                             {...register("email")}
-                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition"
+                            className="w-full px-4 py-3 bg-zinc-950 border border-white/10 rounded-lg text-zinc-100 placeholder-zinc-600 focus:ring-2 focus:ring-violet-500 focus:border-transparent outline-none transition"
                             placeholder="Enter your email"
                         />
                         {errors.email && <p className="text-red-500 text-sm">{errors.email.message}</p>}
                     </div>
 
                     <div className="space-y-2">
-                        <label className="block text-sm font-medium text-gray-700">Password</label>
+                        <label className="block text-sm font-medium text-zinc-400">Password</label>
                         <input
                             type="password"
                             {...register("password")}
-                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition"
+                            className="w-full px-4 py-3 bg-zinc-950 border border-white/10 rounded-lg text-zinc-100 placeholder-zinc-600 focus:ring-2 focus:ring-violet-500 focus:border-transparent outline-none transition"
                             placeholder="Enter your password"
                         />
                         {errors.password && <p className="text-red-500 text-sm">{errors.password.message}</p>}
@@ -154,15 +142,15 @@ function Login({mode = "login"}) {
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="w-full bg-linear-to-r from-purple-600 to-fuchsia-700 text-white py-3 rounded-lg font-semibold hover:from-purple-700 hover:to-fuchsia-800 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white py-3 rounded-lg font-semibold hover:from-violet-500 hover:to-fuchsia-500 transition disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isLoading ? "Processing..." : (isResister ? "Sign Up" : "Sign In")}
                     </button>
 
-                    <p className="text-center text-gray-600">
+                    <p className="text-center text-zinc-400">
                         {isResister ? "Already have an account? " : "Don't have an account? "}
                         <Link to={isResister ? "/login" : "/register"}
-                            className="text-purple-600 font-semibold hover:text-purple-800 transition"
+                            className="text-violet-400 font-semibold hover:text-violet-300 transition"
                         >
                             {isResister ? "Sign In" : "Sign Up"}
                         </Link>
