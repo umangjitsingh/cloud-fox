@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import {Spinner} from "./ui/Spinner.jsx";
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated, isLoading } = useSelector((state) => state.auth);
@@ -8,7 +9,10 @@ function ProtectedRoute({ children }) {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-screen">
-        <div className="text-xl">Loading...</div>
+        <div className="flex flex-col items-center gap-3">
+          <Spinner size="lg" className="logo"/>
+          <p className="text-sm text-violet-400 font-medium">Loading Cloudfox...</p>
+        </div>
       </div>
     );
   }

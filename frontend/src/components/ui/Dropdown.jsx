@@ -22,7 +22,7 @@ export function Dropdown({ trigger, children, align = "right", className = "" })
 
             {isOpen && (
                 <div
-                    className={`absolute ${alignStyle} mt-2 w-56 rounded-xl bg-white border border-slate-200 py-1.5 z-50 animate-fade-in ${className}`}
+                    className={`absolute ${alignStyle} mt-2 w-56 rounded-xl bg-purple-50 border border-slate-200 py-1.5 z-40 animate-fade-in backdrop-blur-2xl${className}`}
                     onClick={() => setIsOpen(false)}
                 >
                     {children}
