@@ -6,10 +6,11 @@ import {Dropdown, DropdownItem} from "./ui/Dropdown.jsx";
 import {Link} from 'react-router-dom'
 import {ProgressBar} from "./ui/ProgressBar.jsx";
 import {formatBytes} from "../assets/assets.jsx";
+import {useDrive} from "../hooks/useDrive.js";
 
-function Sidebar({isMobileOpen, setIsMobileOpen,onCreateFolderClick}) {
-    const {user} = useSelector((state) => state.auth);
-    const {currentFolderId, isLoading, storage_limit, storage_used} = useSelector((state) => state.file);
+function Sidebar({isMobileOpen, setIsMobileOpen}) {
+    const {isLoading, storage_limit, storage_used} = useSelector((state) => state.file);
+    const {createNewFolder, uploadFiles} = useDrive();
     const location = useLocation();
     const fileInputRef = useRef(null);
 
@@ -20,7 +21,6 @@ function Sidebar({isMobileOpen, setIsMobileOpen,onCreateFolderClick}) {
         {label: "Trash", path: "/trash", icon: Trash2Icon}
     ]
 
-    console.log(user, "-->", storage_used)
     return (
         <>
             {isMobileOpen && (
@@ -45,7 +45,16 @@ function Sidebar({isMobileOpen, setIsMobileOpen,onCreateFolderClick}) {
                 </h1>
 
                 <div className="pt-6 ">
-                    <input className=" hidden" type="file" ref={fileInputRef} multiple/>
+                    <input
+                        className="hidden"
+                        type="file"
+                        ref={fileInputRef}
+                        multiple
+                        onChange={async (e) => {
+                            await uploadFiles(e.target.files);
+                            e.target.value = "";
+                        }}
+                    />
                     <Dropdown trigger={
                                    <button type="button" disabled={isLoading}
                                            className="w-full flex items-center justify-center gap-2 px-4 py-3 text-white font-semibold rounded-lg transition-all disabled:opacity-50 cursor-pointer bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500">
@@ -56,7 +65,10 @@ function Sidebar({isMobileOpen, setIsMobileOpen,onCreateFolderClick}) {
                               align='left' className='w-30'>
                         <DropdownItem icon={HardDriveUploadIcon} onClick={() => fileInputRef.current?.click()}>Upload
                             Files</DropdownItem>
-                        <DropdownItem icon={FolderPlusIcon} onClick={() => onCreateFolderClick(false)}>New
+                        <DropdownItem icon={FolderPlusIcon} onClick={async () => {
+                            const name = prompt("Folder name");
+                            if (name) await createNewFolder(name);
+                        }}>New
                             Folder</DropdownItem>
                     </Dropdown>
                 </div>

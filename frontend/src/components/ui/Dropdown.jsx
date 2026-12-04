@@ -39,7 +39,7 @@ export function DropdownItem({ children, icon: Icon, onClick, danger = false, di
             disabled={disabled}
             onClick={onClick}
             className={`w-full text-left px-4 py-2.5 text-sm flex items-center gap-2.5 transition ${
-                danger ? "text-red-400 hover:bg-red-500/10 hover:text-red-300" : "text-zinc-300 hover:bg-white/5 hover:text-zinc-100"
+                danger ? "text-red-400 hover:bg-zinc-500/10 hover:text-red-400/90 rounded-md" : "text-zinc-300 hover:bg-white/5 hover:text-zinc-100"
             } disabled:opacity-50 disabled:cursor-not-allowed`}
         >
             {Icon && <Icon className="size-4 shrink-0" />}

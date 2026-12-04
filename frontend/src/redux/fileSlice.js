@@ -23,11 +23,7 @@ export const uploadFile = createAsyncThunk(
       formData.append('folderId', folderId || 'root');
       
       const response = await api.post('/api/files/upload', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-        onUploadProgress: (progressEvent) => {
-          const progress =Math.min(100,Math.round((progressEvent.loaded * 100) / progressEvent.total)) ;
-          return progress;
-        }
+        headers: { 'Content-Type': 'multipart/form-data' }
       });
       return response.data;
     } catch (error) {
@@ -75,9 +71,10 @@ export const moveItem = createAsyncThunk(
 const fileSlice = createSlice({
     name: 'fileUpload',
     initialState:{
+        isUploading: false,
         isLoading: false,
         uploadProgress: 0,
-        currentFolderId:0,
+        currentFolderId:null,
         breadcrumbs:[{id:null,name:"My Drive"}],
         folders:[],
         files:[],
@@ -109,6 +106,9 @@ const fileSlice = createSlice({
         setStorageUsed: (state, action) => {
             state.storage_used = action.payload;
         },
+        setIsUploading:(state,action)=>{
+            state.isUploading=action.payload
+        }
     },
     extraReducers: (builder) => {
         builder
@@ -118,8 +118,9 @@ const fileSlice = createSlice({
             })
             .addCase(fetchDriveContent.fulfilled, (state, action) => {
                 state.isDriveLoading = false;
-                state.folders = action.payload.folders || [];
-                state.files = action.payload.files || [];
+                const payload = action.payload || {};
+                state.folders = Array.isArray(payload.folders) ? payload.folders : [];
+                state.files = Array.isArray(payload.files) ? payload.files : [];
             })
             .addCase(fetchDriveContent.rejected, (state) => {
                 state.isDriveLoading = false;
@@ -173,5 +174,5 @@ const fileSlice = createSlice({
     }
 });
 
-export const { setCurrentFolder, setBreadcrumbs, setSearchQuery, setSortBy, updateUploadProgress, setStorageLimit, setStorageUsed } = fileSlice.actions;
+export const { setCurrentFolder, setBreadcrumbs, setSearchQuery, setSortBy, updateUploadProgress, setStorageLimit, setStorageUsed,setIsUploading } = fileSlice.actions;
 export default fileSlice.reducer;

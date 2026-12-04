@@ -46,7 +46,7 @@ function Header({onMobileMenuToggle}) {
                               </button>}>
                     {SORT_OPTIONS.map((opt) => (
                         <DropdownItem key={opt.value} onClick={() => dispatch(setSortBy(opt.value))}>
-                            <span className={sortBy === opt.value ? "font-semibold text-violet-400" : ""}>
+                            <span className={sortBy === opt.value ? "font-semibold text-violet-300" : ""}>
                                 {opt.label}
                             </span>
                         </DropdownItem>
@@ -55,14 +55,14 @@ function Header({onMobileMenuToggle}) {
 
                 <Dropdown trigger={
                                <button type="button"
-                                       className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-violet-500/40 bg-gradient-to-br from-violet-600 to-fuchsia-600 px-4 py-2 text-xs font-semibold text-white transition hover:from-violet-500 hover:to-fuchsia-500">
+                                       className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-violet-500/40 bg-linear-to-br from-violet-600 to-fuchsia-600 px-4 py-2 text-xs font-semibold text-white transition hover:from-violet-500 hover:to-fuchsia-500">
                                   {user?.name ? user?.name.charAt(0).toUpperCase() : <User2Icon/>}
                               </button>
                           }>
-                    <div className="border-b border-white/10 px-4 py-2">
+                    <div className=" px-4 py-2">
                         <p className="text-sm font-semibold text-zinc-100">{user?.name}</p>
                         <p className="truncate text-xs text-zinc-500">{user?.email}</p>
-                        <DropdownItem icon={LogOutIcon} danger
+                        <DropdownItem icon={LogOutIcon} danger className="hover:bg-violet-700/90 rounded-md mt-1"
                                       onClick={() => dispatch(logoutUser())}>Logout</DropdownItem>
                     </div>
                 </Dropdown>

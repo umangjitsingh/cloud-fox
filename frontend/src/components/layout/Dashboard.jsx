@@ -6,13 +6,12 @@ import Header from "../Header.jsx";
 
 function Dashboard() {
     const[isMobileOpen,setIsMobileOpen]=useState(false);
-    const[isCreateFolderOpen,setIsCreateFolderOpen]=useState(false)
 
 
     return (
         <div className="w-full h-screen bg-zinc-950">
             <Header onMobileMenuToggle={()=>setIsMobileOpen(!isMobileOpen)}/>
-            <Sidebar isMobileOpen={isMobileOpen} setIsMobileOpen={setIsMobileOpen} onCreateFolderClick={()=>setIsCreateFolderOpen(true)}/>
+            <Sidebar isMobileOpen={isMobileOpen} setIsMobileOpen={setIsMobileOpen}/>
             <div className="md:ml-64">
                 <Outlet/>
             </div>

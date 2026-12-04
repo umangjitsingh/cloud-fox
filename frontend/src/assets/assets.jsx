@@ -11,6 +11,27 @@ export const SORT_OPTIONS = [
     { label: "Size (Smallest first)", value: "size_asc" },
 ];
 
+// Sort folders/files according to the selected SORT_OPTIONS value
+export function sortItems(items, sortBy) {
+    if (!Array.isArray(items)) return [];
+    const sorted = [...items];
+    switch (sortBy) {
+        case "name_desc":
+            return sorted.sort((a, b) => b.name.localeCompare(a.name));
+        case "date_desc":
+            return sorted.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        case "date_asc":
+            return sorted.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+        case "size_desc":
+            return sorted.sort((a, b) => (b.size || 0) - (a.size || 0));
+        case "size_asc":
+            return sorted.sort((a, b) => (a.size || 0) - (b.size || 0));
+        case "name_asc":
+        default:
+            return sorted.sort((a, b) => a.name.localeCompare(b.name));
+    }
+}
+
 // Format bytes into human readable string (e.g. 1 MB)
 export function formatBytes(bytes, decimals = 0) {
     const num = Number(bytes);
