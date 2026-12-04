@@ -22,10 +22,10 @@ import {useSelector} from "react-redux";
 const Drive = () => {
     const {
         loadFolder, openFolder, goToBreadcrumb, uploadFiles,
-        createNewFolder, removeItem,
+        createNewFolder, removeItem, visibleFolders, visibleFiles,
     } = useDrive();
     const { isUploading, uploadProgress, isDriveLoading, breadcrumbs,
-        folders, files, searchQuery}=useSelector((state)=>state.file);
+        searchQuery}=useSelector((state)=>state.file);
 
 
     const fileInputRef = useRef(null);
@@ -73,7 +73,7 @@ const Drive = () => {
         setItemToDelete(null);
     };
 
-    const isEmpty = folders.length === 0 && files.length === 0;
+    const isEmpty = visibleFolders.length === 0 && visibleFiles.length === 0;
     const isSearching = searchQuery.trim().length > 0;
 
     return (
@@ -123,7 +123,7 @@ const Drive = () => {
             {/* Toolbar */}
             <div className="flex items-center justify-between gap-3 mb-6">
                 <p className="text-sm text-zinc-500">
-                    {folders.length + files.length} item{folders.length + files.length === 1 ? "" : "s"}
+                    {visibleFolders.length + visibleFiles.length} item{visibleFolders.length + visibleFiles.length === 1 ? "" : "s"}
                 </p>
                 <div className="flex items-center gap-2">
                     <Button
@@ -181,7 +181,7 @@ const Drive = () => {
                 />
             ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-                    {folders.map((folder) => (
+                    {visibleFolders.map((folder) => (
                         <div
                             key={folder.id}
                             onDoubleClick={() => openFolder(folder)}
@@ -203,7 +203,7 @@ const Drive = () => {
                         </div>
                     ))}
 
-                    {files.map((file) => (
+                    {visibleFiles.map((file) => (
                         <div
                             key={file.id}
                             className="group relative flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center transition hover:border-violet-500/40 hover:bg-white/[0.06]"

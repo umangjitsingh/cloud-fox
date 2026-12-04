@@ -31,7 +31,7 @@ function Sidebar({isMobileOpen, setIsMobileOpen}) {
                 className={`fixed top-0 left-0 bottom-0 z-40 w-78 border-r border-white/10 bg-zinc-900 flex flex-col transition-transform duration-400 md:translate-x-0 ${
                     isMobileOpen ? "translate-x-0" : "-translate-x-full p-4"
                 }`}>
-                <h1 className="font-bold text-3xl logo flex text-red-400">
+                <h1 className="logo flex text-3xl font-bold text-red-400">
                     <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 80 80">
                         <g fill="none">
                             <path fill="#2f80ed" d="m40 68l-.65 1.891a2 2 0 0 0 1.3 0zm-4.22-1.452l-.651 1.891zM42 26.928a2 2 0 0 0-4 0zm2.22 39.62l-.65-1.891zm21.527-15.574a2 2 0 0 0-3.494-1.948zm-48-1.948a2 2 0 0 0-3.494 1.948zM40.65 66.109l-4.221-1.452l-1.301 3.782l4.22 1.452zM38 26.929V68h4V26.928zm2.65 42.962l4.221-1.452l-1.301-3.782l-4.22 1.452zm4.221-1.452a38.1 38.1 0 0 0 20.876-17.465l-3.494-1.948a34.1 34.1 0 0 1-18.683 15.63zm-8.441-3.782a34.1 34.1 0 0 1-18.683-15.631l-3.494 1.948A38.1 38.1 0 0 0 35.13 68.44z"></path>
@@ -44,7 +44,7 @@ function Sidebar({isMobileOpen, setIsMobileOpen}) {
                     CloudHook
                 </h1>
 
-                <div className="pt-6 ">
+                <div className="pt-6">
                     <input
                         className="hidden"
                         type="file"
@@ -57,7 +57,7 @@ function Sidebar({isMobileOpen, setIsMobileOpen}) {
                     />
                     <Dropdown trigger={
                                    <button type="button" disabled={isLoading}
-                                           className="w-full flex items-center justify-center gap-2 px-4 py-3 text-white font-semibold rounded-lg transition-all disabled:opacity-50 cursor-pointer bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500">
+                                           className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-600 px-4 py-3 font-semibold text-white transition-all hover:from-violet-500 hover:to-fuchsia-500 disabled:opacity-50">
                                       <PlusIcon className="size-4.5"/>
                                       <span>New Item</span>
                                   </button>
@@ -73,7 +73,7 @@ function Sidebar({isMobileOpen, setIsMobileOpen}) {
                     </Dropdown>
                 </div>
 
-                <nav className="flex-1 mt-4.5  space-y-1.5 overflow-y-auto">
+                <nav className="mt-4.5 flex-1 space-y-1.5 overflow-y-auto">
                     {navItems.map((item) => {
                         const Icon = item.icon;
                         const isActive =
@@ -96,10 +96,10 @@ function Sidebar({isMobileOpen, setIsMobileOpen}) {
                         );
                     })}
                 </nav>
-                <div className="p-4 border-t border-white/10 bg-zinc-900/60">
-                    <div className="flex items-center justify-between text-xs mb-2">
-                        <span className="text-zinc-400 font-medium">Storage</span>
-                        <span className="text-zinc-200 font-semibold">{used_percentage}%</span>
+                <div className="border-t border-white/10 bg-zinc-900/60 p-4">
+                    <div className="mb-2 flex items-center justify-between text-xs">
+                        <span className="font-medium text-zinc-400">Storage</span>
+                        <span className="font-semibold text-zinc-200">{used_percentage}%</span>
                     </div>
                     <ProgressBar progress={used_percentage} color={used_percentage >90 ? "bg-red-500" : used_percentage > 70 ? "bg-amber-500" :"bg-emerald-500"}/>
                     <p className="mt-2 text-xs text-zinc-500">{`${formatBytes(storage_used)} of ${formatBytes(storage_limit)} used.`}</p>

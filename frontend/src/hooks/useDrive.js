@@ -2,38 +2,13 @@
 import { useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import toast from "react-hot-toast";
-import {
-    fetchDriveContent,
-    uploadFile,
-    createFolder,
-    deleteItem,
-    moveItem,
-    setCurrentFolder,
-    setBreadcrumbs,
-    setSearchQuery,
-    setSortBy,
-    setStorageUsed,
-    setIsUploading,
-    updateUploadProgress,
-} from "../redux/fileSlice.js";
+import {fetchDriveContent, uploadFile, createFolder, deleteItem, moveItem, setCurrentFolder, setBreadcrumbs, setSearchQuery, setSortBy, setStorageUsed, setIsUploading, updateUploadProgress,} from "../redux/fileSlice.js";
 import { formatBytes, sortItems } from "../assets/assets.jsx";
 
 
 
 export function useDrive() {
-    const {
-        isUploading,
-        isLoading,
-        uploadProgress,
-        currentFolderId,
-        breadcrumbs,
-        folders,
-        files,
-        isDriveLoading,
-        searchQuery,
-        sortBy,
-        storage_limit,
-        storage_used,
+    const {isUploading, isLoading, uploadProgress, currentFolderId, breadcrumbs, folders, files, isDriveLoading, searchQuery, sortBy, storage_limit, storage_used,
     } = useSelector((state) => state.file);
     const dispatch = useDispatch();
 
@@ -123,7 +98,7 @@ export function useDrive() {
                 if (result.status === "fulfilled") {
                     uploadedBytes += filesToUpload[index].size || 0;
                 } else {
-                    failedUploads.push({ name: filesToUpload[index].name, reason: result.reason });
+                    failedUploads.push({ name: filesToUpload[index].name, reason: result.reason?.message || result.reason });
                 }
             });
 
@@ -225,29 +200,8 @@ export function useDrive() {
 
     return {
         // state
-        isUploading,
-        isLoading,
-        isDriveLoading,
-        uploadProgress,
-        currentFolderId,
-        breadcrumbs,
-        searchQuery,
-        sortBy,
-        visibleFolders,
-        visibleFiles,
-        storage_used,
-        storage_limit,
-        storagePercent,
+         isUploading,isLoading,isDriveLoading,uploadProgress,currentFolderId,breadcrumbs,searchQuery,sortBy,visibleFolders,visibleFiles,storage_used,storage_limit,storagePercent,
 
         // actions
-        loadFolder,
-        openFolder,
-        goToBreadcrumb,
-        uploadFiles,
-        createNewFolder,
-        removeItem,
-        moveItemTo,
-        changeSearch,
-        changeSort,
-    };
+        loadFolder, openFolder, goToBreadcrumb, uploadFiles, createNewFolder, removeItem, moveItemTo, changeSearch, changeSort,};
 }
