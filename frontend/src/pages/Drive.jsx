@@ -4,7 +4,7 @@ import { useDrive } from "../hooks/useDrive";
 import {
     ChevronRightIcon,
     FolderIcon,
-    FolderPlusIcon,
+    FolderPlusIcon, HardDriveIcon,
     HardDriveUploadIcon,
     SearchXIcon,
     Trash2Icon,
@@ -18,6 +18,7 @@ import { EmptyState } from "../components/ui/EmptyState.jsx";
 import { Spinner } from "../components/ui/Spinner.jsx";
 import { ProgressBar } from "../components/ui/ProgressBar.jsx";
 import {useSelector} from "react-redux";
+import {Link} from "react-router-dom";
 
 const Drive = () => {
     const {
@@ -87,20 +88,20 @@ const Drive = () => {
             <nav className="flex items-center gap-1 text-sm text-zinc-400 mb-6 overflow-x-auto ">
                 {breadcrumbs.map((crumb, index) => {
                     const isLast = index === breadcrumbs.length - 1;
+                    const path =crumb.id ? `/drive/${crumb.id}`: "/";
                     return (
                         <div key={crumb.id ?? "root"} className="flex items-center gap-1 shrink-0">
                             {index > 0 && <ChevronRightIcon className="size-3.5 text-zinc-600" />}
-                            <button
-                                onClick={() => goToBreadcrumb(index)}
-                                disabled={isLast}
-                                className={`px-2 py-1 rounded-lg transition ${
-                                    isLast
-                                        ? "text-zinc-100 font-semibold cursor-default"
-                                        : "hover:bg-white/5 hover:text-zinc-200"
-                                }`}
-                            >
-                                {crumb.name}
-                            </button>
+
+                            <Link to={path} onClick={() => goToBreadcrumb(index)}  className={`flex items-center gap-1.5 border border-zinc-700/60 bg-zinc-600/20 px-2 py-1 rounded-lg transition ${
+                                isLast
+                                    ? "text-zinc-100 font-semibold cursor-default"
+                                    : "hover:bg-white/5 hover:text-zinc-200"
+                            }`} >
+                                {index === 0 && <HardDriveIcon className="size-3.5 text-pink-600"/>}
+                                <span>{crumb.name}</span>
+                            </Link>
+
                         </div>
                     );
                 })}
@@ -120,10 +121,10 @@ const Drive = () => {
                 </div>
             )}
 
-            {/* Toolbar */}
+             {/*Toolbar*/}
             <div className="flex items-center justify-between gap-3 mb-6">
                 <p className="text-sm text-zinc-500">
-                    {visibleFolders.length + visibleFiles.length} item{visibleFolders.length + visibleFiles.length === 1 ? "" : "s"}
+                    {visibleFolders.length + visibleFiles.length}  {visibleFolders.length + visibleFiles.length === 1 ? "item" : "items"}
                 </p>
                 <div className="flex items-center gap-2">
                     <Button
@@ -185,7 +186,7 @@ const Drive = () => {
                         <div
                             key={folder.id}
                             onDoubleClick={() => openFolder(folder)}
-                            className="group relative flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center transition hover:border-violet-500/40 hover:bg-white/[0.06] cursor-pointer"
+                            className="group relative flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/4 p-5 text-center transition hover:border-violet-500/40 hover:bg-white/[0.06] cursor-pointer"
                             title="Double-click to open"
                         >
                             <FolderIcon className="size-12 text-amber-400/90" strokeWidth={1.5} />
@@ -233,7 +234,7 @@ const Drive = () => {
             {isDragOver && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/80 backdrop-blur-sm pointer-events-none">
                     <div className="rounded-3xl border-2 border-dashed border-violet-500/60 bg-violet-500/10 px-12 py-10 text-center">
-                        <HardDriveUploadIcon className="size-10 text-violet-300 mx-auto mb-3" />
+                         <HardDriveUploadIcon className="size-10 text-violet-300 mx-auto mb-3" />
                         <p className="text-lg font-semibold text-zinc-100">Drop files to upload</p>
                         <p className="text-sm text-zinc-400 mt-1">They'll be added to this folder</p>
                     </div>

@@ -144,7 +144,9 @@ const fileSlice = createSlice({
             })
             .addCase(createFolder.fulfilled, (state, action) => {
                 state.isLoading = false;
-                state.folders.push(action.payload);
+                if (action.payload?.id) {
+                    state.folders.push(action.payload);
+                }
             })
             .addCase(createFolder.rejected, (state) => {
                 state.isLoading = false;

@@ -142,7 +142,8 @@ export function useDrive() {
         return runAction(
             dispatch(createFolder({ name, parentId: currentFolderId })).unwrap(),
             `Folder "${name}" created`,
-            "Failed to create folder"
+            "Failed to create folder",
+            () => dispatch(fetchDriveContent(currentFolderId))
         );
     };
 

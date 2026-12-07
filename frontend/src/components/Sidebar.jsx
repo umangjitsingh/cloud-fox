@@ -14,6 +14,8 @@ function Sidebar({isMobileOpen, setIsMobileOpen}) {
     const location = useLocation();
     const fileInputRef = useRef(null);
 
+
+
     const used_percentage = Math.min(100, Math.round((storage_used / storage_limit) * 100));
     const navItems = [
         {label: "My Drive", path: "/", icon: HardDriveIcon},
